@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Affordable custom websites for small businesses">
+    <meta name="keywords" content="Ardmore, Oklahoma, OK, websites, webpages, affordable, custom, small, business, businesses  ">
+    <meta http-equiv="refresh" content="30">
+    <meta name="author" content="Johnny R. Sands Sr.">
+
+    <title>Ardnet Web Design</title>
+
+<link rel="icon" type="image/ico" href="/images/flavicon.ico">
+
+<style>
+  
+    body{
+        margin: 0;
+        font-family: arial, helvetica sans-serif;
+        background-color: black;
+        color: silver;
+    }
+
+    .container {
+        display: grid;
+        grid-template-areas:
+            "header"
+            "menu"
+            "main"
+            "sub"
+            "footer";
+        padding: 10px;
+        gap: 10px;  
+    }
+
+    .container div {
+        background-color: black;
+        color: silver;
+        padding: 15px;
+        
+    }
+    .wrapper {
+    max-width: 90rem; 
+    margin-left: auto;
+    margin-right: auto; 
+    padding: 0 1rem; 
+}
+
+    .item1 {grid-area: header;}
+    .item2 {grid-area: menu;
+        font-size: clamp(1.4rem, 4vw, 2rem); 
+        text-align: center; 
+    }
+    .item3 {grid-area: main;
+        text-align: left;
+        font-size: clamp(1.1rem, 3.5vw, 1.5rem);  
+        line-height: 1.5;
+    }
+    .item4 {grid-area: sub;
+        text-align: left;
+        font-size: clamp(1rem, 3vw, 1.25rem);
+        line-height: 1.5;
+    }
+    .item5 {grid-area: footer;
+        font-size: clamp(1rem, 3vw, 1.25rem);
+        text-align: center;
+    }
+    logo{
+        max-width: 100%;
+        height:auto;
+        text-align: center; 
+    }
+    a {
+        color: #9ccfff;
+    }
+    hr{
+        border: 0;
+        border-top: 1px solid #444;
+        margin: 20px;
+    }
+
+    /* unvisited link */
+a:link {
+  color: blue;
+}
+    /* visited link */
+a:visited {
+  color: lightblue;
+}
+    /* mouse over link */
+a:hover {
+  color: red;
+}
+    /* selected link */
+a:active {
+  color: green;
+}
+
+
+    /* RESPONSIVE */
+
+@media (max-width: 767px) {
+        .container {
+            grid-template-areas:
+                "header"
+                "menu"
+                "main"
+                "sub"
+                "footer";
+        }
+    }
+
+    /* Tablet and up */
+    @media (min-width: 768px) {
+        .container {
+            grid-template-areas:
+                "header header header header header header"
+                "menu main main main main main"
+                "menu sub sub sub sub sub"
+                "menu footer footer footer footer footer";
+        }
+
+    }
+    
+    /* Large screens */
+    @media (min-width: 1200px) {
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="container">
+    <div class="item1">
+        <img src="/images/ArdnetLogo2025.png" style="width: 100%;";
+        alt="Ardnet Web Design"
+        class="logo">
+    </div>
+
+    <div class="item2"> 
+        <br> <br>
+        Affordable custom websites built for small businesses by humans
+    </div>
+
+    <div class="item3">
+        Ardnet is undergoing a full transformation. We will relaunch in early 2026 with a refreshed brand and a clear mission: delivering clean, effective, and affordable websites designed specifically for small businesses. Our new platform will focus on helping local companies establish a strong online presence quickly and professionally—without unnecessary complexity.  
+    </div>  
+  
+    <div class="item4">
+        I understand some people are still using some of the links from the 1998 to 2015 version.  We will keep them available for now at <a href="https://www.Ardnet.com/ardnet2">Ardnet.com/ardnet2</a>   I will try to update it as the opportunities present.  If you have any suggested changes, plese use the <a href="https://www.Ardnet.com/contact.html">contact form.</a>  
+    <hr>      
+
+    </div>
+
+    <div class="item5">
+       <address><h2> Contact us</h2>
+        <h3>Please Use our <a href="https://www.Ardnet.com/contact.html">Contact Form.</a>  or contact us at</h3>
+       <p>431 Durwood Rd. <br>
+        Ardmore, OK  73401-7477 <br>
+        Office <a href="tel:+5808266163">(580)826-6163</a><br>
+        Fax  (580)826-0008 <br>
+        <a href= "mailto:john.sands@ardnet.com">john.sands@ardnet.com</a> <br>
+
+    </p> 
+    </address>
+    </div>
+</div>
+</div>
+
+</body>
+</html>

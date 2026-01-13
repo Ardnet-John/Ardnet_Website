@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: black;
+        color: silver;
+        padding: 20px;
+    }
+
+    form {
+        background-color: blue;
+        padding: 3em;
+        border-radius: 1em;
+        box-shadow: 0 0 10px rgba(235, 231, 231, 0.1);
+        max-width: 600px;
+        margin: auto;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    input, textarea, select, button {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    button {
+        background-color: silver;
+        color: blue;
+        border: 2px solid black;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: darkblue;
+        color: silver;
+    }
+
+</style>
+PHP
+
+<?php
+session_start();
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+?>
+
+
+</head>
+
+<body>
+
+<form method="post" action="process-contact.php" novalidate>
+
+    <!-- CSRF Token -->
+    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+
+    <!-- Honeypot Field (do not remove or style visibly) -->
+    <input type="text" name="company" tabindex="-1" autocomplete="off" style="display:none">
+
+    <label>
+        First Name:
+        <input type="text" name="first_name" required maxlength="50">
+    </label><br>
+
+    <label>
+        Last Name:
+        <input type="text" name="last_name" required maxlength="50">
+    </label><br>
+
+    <label>
+        Company:
+        <input type="text" name="company" required maxlength="100">
+    </label><br>
+
+    <label>
+        Email:
+        <input type="email" name="email" required maxlength="100">
+    </label><br>
+
+    <label>
+        Phone:
+        <input type="tel" name="phone" maxlength="20">
+    </label><br>
+
+    <label>
+        Address:
+        <input type="text" name="address" maxlength="150">
+    </label><br>
+
+    <label>
+        Preferred Method of Contact:
+        <select name="preferred_contact" required>
+            <option value="">Select One</option>
+            <option value="Email">Email</option>
+            <option value="Phone">Phone</option>
+            <option value="Text">Text</option>
+            <option value="Mail">Mail</option>
+            <option value="InPerson">In Person</option>
+        </select>
+    </label><br>
+
+    <label>
+        Message:
+        <textarea name="message" required maxlength="2000"></textarea>
+    </label><br>
+
+    <button type="submit">Send Message</button>
+
+</form>
+
+</body>
+</html>
